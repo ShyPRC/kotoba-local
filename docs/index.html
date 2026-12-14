@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kotoba Local · 言录</title>
+<meta name="description" content="Free on-device lecture transcription and translation for Apple silicon Macs. Record, translate and export bilingual notes offline.">
+<meta property="og:image" content="https://shyprc.github.io/kotoba-local/images/kotoba.png">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="site.css">
+<script defer src="site.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="./"><img src="mark.svg" width="36" height="36" alt="">Kotoba Local</a>
+<nav>
+<a href="#install" data-t="install">Get started</a>
+<a href="https://github.com/ShyPRC/kotoba-local">GitHub ↗</a>
+<select aria-label="Language / 语言 / 言語" id="locale">
+<option value="en">English</option><option value="zh-Hans">简体中文</option><option value="zh-Hant">繁體中文</option><option value="ja">日本語</option>
+</select>
+</nav>
+</header>
+<main>
+<section class="hero">
+<div class="label"><i></i><span data-t="tag">Free & open source · macOS</span></div>
+<h1><span data-t="title">Follow the lecture.</span> <em data-t="accent">In your language.</em></h1>
+<p data-t="lead">Record, transcribe live and translate each passage on your Mac. Export bilingual notes without uploading your audio.</p>
+<div class="actions">
+<a class="primary" id="download" href="https://github.com/ShyPRC/kotoba-local/releases/download/v0.3.0/KotobaLocal-v0.3.0-macOS-arm64.zip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span data-t="download">Download for Mac</span></a>
+<button id="play"><svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2 14 8 4 14Z"/></svg><span data-t="demo">Watch demo</span></button>
+</div>
+<small>Apple silicon · macOS 26+ · <a id="version" href="https://github.com/ShyPRC/kotoba-local/releases/tag/v0.3.0">v0.3.0</a></small>
+<a class="notice" href="#install" data-t="notice">Not notarized by Apple · Read installation notes</a>
+<div class="stage">
+<svg id="wave" viewBox="0 0 1440 360" preserveAspectRatio="none" aria-hidden="true"></svg>
+<a class="window" href="images/kotoba.png"><div class="bar"><b></b><b></b><b></b>Kotoba Local</div>
+<img id="preview" src="images/kotoba.png" width="2320" height="1676" alt="Kotoba Local"></a>
+</div>
+</section>
+<section class="guide" id="install">
+<h2 data-t="install">Get started</h2>
+<ol><li><strong data-t="step1"></strong><p data-t="body1"></p><a href="https://support.apple.com/102445" data-t="apple"></a> ↗</li>
+<li><strong data-t="step2"></strong><p data-t="body2"></p></li>
+<li><strong data-t="step3"></strong><p data-t="body3"></p></li></ol>
+<h2 data-t="faq"></h2>
+<details><summary data-t="q1"></summary><p data-t="a1"></p></details>
+<details><summary data-t="q2"></summary><p data-t="a2"></p></details>
+<details><summary data-t="q3"></summary><p data-t="a3"></p></details>
+</section>
+</main>
+<footer><span>Kotoba Local · MIT</span><a href="https://github.com/ShyPRC/kotoba-local">☆ Star on GitHub</a></footer>
+<dialog aria-labelledby="demoTitle"><form method="dialog"><strong id="demoTitle" data-t="demo"></strong><button aria-label="Close / 关闭 / 閉じる">×</button></form><img id="gif" alt="Kotoba Local"></dialog>
+</body></html>
