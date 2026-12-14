@@ -6,13 +6,15 @@ Record a conversation on your Mac, follow the transcript as people speak and exp
 
 ![English interface with Japanese speech and a Simplified Chinese translation](docs/images/kotoba.png)
 
-*Preview of the unreleased 0.3.0 interface with fictional sample text.* [Watch the transcript fill in](docs/images/demo.gif).
+*Kotoba Local 0.3.0 with fictional sample text.* [Watch the transcript fill in](docs/images/demo.gif).
 
 ## Install
 
-**Apple silicon Mac, macOS 26 or later.** The [v0.2.0-beta.1 download](https://github.com/ShyPRC/kotoba-local/releases/download/v0.2.0-beta.1/KotobaLocal-v0.2.0-beta.1-macOS-arm64.zip) supports Japanese to Simplified Chinese. For the multilingual features described below, build the 0.3.0 source.
+[Download v0.3.0 for Apple silicon](https://github.com/ShyPRC/kotoba-local/releases/download/v0.3.0/KotobaLocal-v0.3.0-macOS-arm64.zip) · [Release notes and checksum](https://github.com/ShyPRC/kotoba-local/releases/tag/v0.3.0)
 
-1. For the beta, unzip the download and move `言录.app` to Applications.
+Requires macOS 26 or later.
+
+1. Unzip the download and move `言录.app` to Applications.
 2. Open the app. It is ad hoc signed and has not been notarized by Apple. If macOS blocks it, review [Apple's guidance](https://support.apple.com/102445) and verify the source before proceeding.
 3. Allow microphone access when prompted. Language assets may need an internet connection for the first download. Install them before going offline.
 

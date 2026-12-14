@@ -6,13 +6,13 @@
 
 ![言录简体中文界面，日语原文和中文翻译](docs/images/kotoba-zh.png)
 
-上图和[演示动图](docs/images/demo.gif)使用虚构的示例文本。多语言功能属于尚未发布的 0.3.0 开发版，需从对应源码构建。下方测试版仅支持日语转简体中文。
+上图和[演示动图](docs/images/demo.gif)使用虚构的示例文本。
 
-## 下载测试版
+## 下载安装
 
-[下载 v0.2.0-beta.1（Apple 芯片 Mac）](https://github.com/ShyPRC/kotoba-local/releases/download/v0.2.0-beta.1/KotobaLocal-v0.2.0-beta.1-macOS-arm64.zip)
+[下载 v0.3.0（Apple 芯片 Mac）](https://github.com/ShyPRC/kotoba-local/releases/download/v0.3.0/KotobaLocal-v0.3.0-macOS-arm64.zip) · [版本说明与校验文件](https://github.com/ShyPRC/kotoba-local/releases/tag/v0.3.0)
 
-需要 macOS 26 或更新版本。解压后打开「言录.app」。本测试版采用本机签名，尚未 Apple 公证，首次打开时 macOS 可能要求在「系统设置 → 隐私与安全性」中确认。AirPods 实录与热插拔仍待验证。首次打开相关说明见 [Apple 支持](https://support.apple.com/zh-cn/102445)。
+需要 macOS 26 或更新版本。解压后将「言录.app」移入「应用程序」文件夹并打开。应用采用本机签名，尚未通过 Apple 公证。首次打开时 macOS 可能要求在「系统设置 → 隐私与安全性」中确认。AirPods 实录与热插拔仍待验证。首次打开相关说明见 [Apple 支持](https://support.apple.com/zh-cn/102445)。
 
 ## 从源码构建
 
