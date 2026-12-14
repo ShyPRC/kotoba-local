@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "言録";
+"CFBundleName" = "言録";
+"NSMicrophoneUsageDescription" = "このMacで音声を録音して文字起こしするためにマイクを使用します。";
+"NSSpeechRecognitionUsageDescription" = "音声を文字に変換するためにデバイス上の音声認識を使用します。";

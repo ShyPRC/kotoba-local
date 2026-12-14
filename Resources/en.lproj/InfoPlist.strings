@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "Kotoba Local";
+"CFBundleName" = "Kotoba Local";
+"NSMicrophoneUsageDescription" = "Kotoba Local uses the microphone to record and transcribe speech on this Mac.";
+"NSSpeechRecognitionUsageDescription" = "Kotoba Local uses on-device speech recognition to transcribe audio.";

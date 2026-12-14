@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "言錄";
+"CFBundleName" = "言錄";
+"NSMicrophoneUsageDescription" = "言錄需要使用麥克風，在此 Mac 上錄音並轉錄語音。";
+"NSSpeechRecognitionUsageDescription" = "言錄使用裝置端語音辨識將音訊轉成文字。";

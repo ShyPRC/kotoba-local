@@ -6,8 +6,8 @@ import Speech
 final class RecordingTests: XCTestCase {
     func testExportPreservesBothLanguagesAndPendingTranslation() {
         let row = Recording(title: "日本語の授業", duration: 71, segments: [
-            Segment(start: 1.234, end: 4.567, japanese: "今日は日本語を勉強します。", chinese: "今天学习日语。", isFinal: true),
-            Segment(start: 60, end: 65, japanese: "次のページです。", isFinal: false)
+            Segment(start: 1.234, end: 4.567, original: "今日は日本語を勉強します。", translation: "今天学习日语。", isFinal: true),
+            Segment(start: 60, end: 65, original: "次のページです。", isFinal: false)
         ])
         for format in ExportFormat.allCases {
             let text = row.exported(format)
@@ -25,6 +25,10 @@ final class RecordingTests: XCTestCase {
         XCTAssertEqual(Recording.clock(3661), "01:01:01")
         XCTAssertEqual(Recording.clock(.nan), "00:00:00")
         XCTAssertEqual(Recording.srtTime(-2), "00:00:00,000")
+        XCTAssertEqual(Recording.clock(.greatestFiniteMagnitude), "00:00:00")
+        XCTAssertEqual(Recording.srtTime(.infinity), "00:00:00,000")
+        XCTAssertEqual(Recording.srtTime(1.001), "00:00:01,001")
+        XCTAssertEqual(Recording.srtTime(59.9999), "00:01:00,000")
     }
 
     func testLiveAudioPipelineWritesOriginalAndResamplesForRecognition() async throws {
@@ -52,18 +56,45 @@ final class RecordingTests: XCTestCase {
         XCTAssertEqual(try AVAudioFile(forReading: url).length, 4800)
     }
 
+    @MainActor func testReloadUsesRecordedAudioLengthForInterruptedAndOvercountedCaptures() throws {
+        let root = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString, directoryHint: .isDirectory)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let library = Library(root: root)
+        let id = try library.create()
+        let audioURL = try XCTUnwrap(library.audio(id))
+        let format = try XCTUnwrap(AVAudioFormat(standardFormatWithSampleRate: 16000, channels: 1))
+        let buffer = try XCTUnwrap(AVAudioPCMBuffer(pcmFormat: format, frameCapacity: 32000))
+        buffer.frameLength = 32000
+        buffer.floatChannelData![0].update(repeating: 0, count: 32000)
+        let audio = try AVAudioFile(forWriting: audioURL, settings: format.settings)
+        try audio.write(from: buffer)
+        audio.close()
+
+        let metadata = library.directory(id).appending(path: "transcript.json")
+        for staleDuration in [0.0, 193010.0] {
+            library.update(id) { $0.duration = staleDuration }
+            let original = try Data(contentsOf: metadata)
+            let row = try XCTUnwrap(Library(root: root).selected)
+            XCTAssertEqual(row.duration, 2)
+            XCTAssertTrue(row.exported(.txt).contains("00:00:02"))
+            XCTAssertEqual(try Data(contentsOf: metadata), original)
+        }
+        try FileManager.default.removeItem(at: audioURL)
+        XCTAssertEqual(Library(root: root).selected?.duration, 193010)
+    }
+
     @MainActor func testLibraryReloadAndTranslationResume() throws {
         let root = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString, directoryHint: .isDirectory)
         defer { try? FileManager.default.removeItem(at: root) }
         let library = Library(root: root)
         let id = try library.create()
-        let segment = Segment(start: 0, end: 3, japanese: "こんにちは。", isFinal: true)
+        let segment = Segment(start: 0, end: 3, original: "こんにちは。", isFinal: true)
         library.update(id) { $0.title = "保存テスト"; $0.segments = [segment] }
         let reloaded = Library(root: root)
         XCTAssertNil(reloaded.message)
         XCTAssertEqual(reloaded.selected?.title, "保存テスト")
         XCTAssertEqual(reloaded.nextTranslation()?.1.id, segment.id)
-        reloaded.update(id) { $0.segments[0].chinese = "你好。" }
+        reloaded.update(id) { $0.segments[0].translation = "你好。" }
         XCTAssertNil(Library(root: root).nextTranslation())
     }
 }
